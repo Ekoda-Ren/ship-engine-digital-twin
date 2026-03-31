@@ -35,9 +35,6 @@ public class PartInfoManager : MonoBehaviour
 
         // 获取 RectTransform
         RectTransform rt = panel.GetComponent<RectTransform>();
-
-        // 保留你预制体中的原始设置（锚点、轴心、尺寸）
-        // 但强制将 anchoredPosition 设为 (0, 0) 以确保居中
         rt.anchorMin = new Vector2(0.5f, 0.5f);
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);

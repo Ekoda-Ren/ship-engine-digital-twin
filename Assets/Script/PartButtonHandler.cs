@@ -4,11 +4,10 @@ using UnityEngine.UI;
 public class PartButtonHandler : MonoBehaviour
 {
     public string partName; // 对应的部件名称
-    public PartInfoManager infoManager; // 引用管理器
+    public FaultHighlighter faultHighlighter; // 引用高亮管理器
 
     void Start()
     {
-        // 获取按钮组件
         Button button = GetComponent<Button>();
         if (button != null)
         {
@@ -18,9 +17,13 @@ public class PartButtonHandler : MonoBehaviour
 
     void OnClick()
     {
-        if (infoManager != null)
+        if (faultHighlighter != null)
         {
-            infoManager.ShowPanel(partName);
+            // 测试：点击按钮触发黄色高亮
+            //faultHighlighter.HighlightYellow(partName);
+
+            // 如果想模拟严重故障，可以改为：
+             faultHighlighter.HighlightRed(partName);
         }
     }
 }

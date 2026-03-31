@@ -35,7 +35,7 @@ ModelImporter:
       name: mat5
     second: {fileID: 2100000, guid: be332a5f069091c4daa39884a40bcbc9, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
