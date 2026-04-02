@@ -5,6 +5,7 @@ public class PartButtonHandler : MonoBehaviour
 {
     public string partName; // 对应的部件名称
     public FaultHighlighter faultHighlighter; // 引用高亮管理器
+    public PartInfoManager partInfoManager; // 引用信息面板管理器
 
     void Start()
     {
@@ -24,6 +25,12 @@ public class PartButtonHandler : MonoBehaviour
 
             // 如果想模拟严重故障，可以改为：
              faultHighlighter.HighlightRed(partName);
+        }
+
+        if (partInfoManager != null)
+        {
+            // 打开对应信息面板
+            partInfoManager.ShowPanel(partName);
         }
     }
 }

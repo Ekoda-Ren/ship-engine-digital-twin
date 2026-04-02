@@ -1,49 +1,55 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PartInfoManager : MonoBehaviour
 {
-    // ´æ´¢ËùÓĞĞÅÏ¢Ãæ°åÔ¤ÖÆÌå
+    // å­˜å‚¨æ‰€æœ‰ä¿¡æ¯é¢æ¿é¢„åˆ¶ä½“
     public GameObject infoPanelPrefab;
-    // ´æ´¢ËùÓĞ°´Å¥¶ÔÓ¦µÄÃæ°åÊµÀı
+    // å­˜å‚¨æ‰€æœ‰æŒ‰é’®å¯¹åº”çš„é¢æ¿å®ä¾‹
     private Dictionary<string, GameObject> panelDict = new Dictionary<string, GameObject>();
+    // é«˜äº®ç®¡ç†å™¨
+    public FaultHighlighter faultHighlighter;
+    // ä¸‰ç§çŠ¶æ€æ˜¾ç¤ºå›¾æ¡ˆ
+    public Sprite normalSprite;   
+    public Sprite warningSprite;  
+    public Sprite criticalSprite; 
 
     void Start()
     {
-        // ³õÊ¼»¯×Öµä
+        // åˆå§‹åŒ–å­—å…¸
         InitializePanels();
     }
 
-    // ³õÊ¼»¯ËùÓĞÃæ°å
+    // åˆå§‹åŒ–æ‰€æœ‰é¢æ¿
     private void InitializePanels()
     {
-        // Ê¾Àı£ºÌí¼ÓÆø¸×¸ÇÃæ°å
-        CreatePanel("CylinderHead", "Æø¸×¸Ç", "ÎÂ¶È£º85¡ãC\nÑ¹Á¦£º2.3MPa");
-        CreatePanel("Flywheel", "·ÉÂÖ", "×ªËÙ£º1200 RPM\nÕñ¶¯£ºÕı³£");
-        CreatePanel("ValveSystem", "·§ÃÅÏµÍ³", "¿ª¶È£º75%\n×´Ì¬£ºÕı³£");
-        CreatePanel("PistonRod", "»îÈûÁ¬¸Ë", "ĞĞ³Ì£º100mm\nÄ¥Ëğ£º0.1mm");
+        // ç¤ºä¾‹ï¼šæ·»åŠ æ°”ç¼¸ç›–é¢æ¿
+        CreatePanel("CylinderSystem", "æ°”ç¼¸ç³»ç»Ÿ", "æ¸©åº¦ï¼š85Â°C\nå‹åŠ›ï¼š2.3MPa");
+        CreatePanel("Flywheel", "é£è½®", "è½¬é€Ÿï¼š1200 RPM\næŒ¯åŠ¨ï¼šæ­£å¸¸");
+        CreatePanel("ValveSystem", "é˜€é—¨ç³»ç»Ÿ", "å¼€åº¦ï¼š75%\nçŠ¶æ€ï¼šæ­£å¸¸");
+        CreatePanel("PistonRod", "æ´»å¡è¿æ†", "è¡Œç¨‹ï¼š100mm\nç£¨æŸï¼š0.1mm");
     }
 
-    // ´´½¨Ò»¸öĞÂÃæ°å
+    // åˆ›å»ºä¸€ä¸ªæ–°é¢æ¿
     private void CreatePanel(string partName, string title, string content)
     {
         GameObject panel = Instantiate(infoPanelPrefab);
         panel.name = $"InfoPanel_{partName}";
-        // ¹Ø¼ü£ºÉèÖÃ¸¸ÎïÌå£¬²¢ÖØÖÃ±¾µØ×ø±ê
-        panel.transform.SetParent(transform, false); // false ±íÊ¾²»±£ÁôÊÀ½ç×ø±ê
+        // å…³é”®ï¼šè®¾ç½®çˆ¶ç‰©ä½“ï¼Œå¹¶é‡ç½®æœ¬åœ°åæ ‡
+        panel.transform.SetParent(transform, false); 
 
-        // »ñÈ¡ RectTransform
+        // è·å– RectTransform
         RectTransform rt = panel.GetComponent<RectTransform>();
         rt.anchorMin = new Vector2(0.5f, 0.5f);
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = Vector2.zero; // ¾ÓÖĞ
-        rt.sizeDelta = new Vector2(300, 200); // ±£³ÖÄãÉè¶¨µÄ³ß´ç
+        rt.anchoredPosition = Vector2.zero; // å±…ä¸­
+        rt.sizeDelta = new Vector2(300, 200); // ä¿æŒè®¾å®šå°ºå¯¸
 
         panel.SetActive(false);
 
-        // ÕÒµ½ÎÄ±¾×é¼ş²¢¸³Öµ
+        // æ‰¾åˆ°æ–‡æœ¬ç»„ä»¶å¹¶èµ‹å€¼
         Text titleText = panel.transform.Find("Title").GetComponentInChildren<UnityEngine.UI.Text>();
         if (titleText != null)
             titleText.text = title;
@@ -52,26 +58,67 @@ public class PartInfoManager : MonoBehaviour
         if (contentText != null)
             contentText.text = content;
 
-        // Ìí¼Ó¹Ø±Õ°´Å¥ÊÂ¼ş
+        //æ‰¾åˆ°Signalç»„ä»¶å¹¶è®¾ç½®åˆå§‹çŠ¶æ€
+        Image signalImage = panel.transform.Find("Signal").GetComponent<Image>();
+        if (signalImage != null)
+        {
+            // åˆå§‹è®¾ä¸ºç»¿è‰²ï¼ˆæ­£å¸¸ï¼‰
+            signalImage.sprite = normalSprite;
+        }
+
+        // æ·»åŠ å…³é—­æŒ‰é’®äº‹ä»¶
         Button closeButton = panel.transform.Find("BackButton").GetComponent<Button>();
         if (closeButton != null)
-            closeButton.onClick.AddListener(() => HidePanel(partName));
-
-        // ´æÈë×Öµä
+        {
+            // å…³é—­æ—¶åŒæ—¶æ¢å¤éƒ¨ä»¶ä¸ºç°è‰²
+            closeButton.onClick.AddListener(() =>
+            {
+                HidePanel(partName);
+                // è°ƒç”¨é«˜äº®ç®¡ç†å™¨æ¢å¤ç°è‰²
+                if (faultHighlighter != null)
+                {
+                    faultHighlighter.ResetToGray(partName);
+                }
+                else
+                {
+                    Debug.LogWarning("[PartInfoManager] FaultHighlighter æœªèµ‹å€¼ï¼Œæ— æ³•æ¢å¤ç°è‰²ï¼");
+                }
+            });
+        }
+        // å­˜å…¥å­—å…¸
         panelDict[partName] = panel;
     }
 
-    // ÏÔÊ¾Ö¸¶¨Ãæ°å
+    // æ˜¾ç¤ºæŒ‡å®šé¢æ¿
     public void ShowPanel(string partName)
     {
-        HideAllPanels(); // ÏÈÒş²ØÆäËûÃæ°å
-        if (panelDict.ContainsKey(partName))
+        HideAllPanels();
+        if (panelDict.TryGetValue(partName, out GameObject panel))
         {
-            panelDict[partName].SetActive(true);
+            panel.SetActive(true);
+
+            // æ ¹æ®å½“å‰æ•…éšœç­‰çº§æ›´æ–°Signalå›¾æ ‡
+            Image signalImage = panel.transform.Find("Signal").GetComponent<Image>();
+            if (signalImage != null && faultHighlighter != null)
+            {
+                FaultHighlighter.FaultLevel level = faultHighlighter.GetFaultLevel(partName);
+                switch (level)
+                {
+                    case FaultHighlighter.FaultLevel.Normal:
+                        signalImage.sprite = normalSprite;
+                        break;
+                    case FaultHighlighter.FaultLevel.Warning:
+                        signalImage.sprite = warningSprite;
+                        break;
+                    case FaultHighlighter.FaultLevel.Critical:
+                        signalImage.sprite = criticalSprite;
+                        break;
+                }
+            }
         }
     }
 
-    // Òş²ØÖ¸¶¨Ãæ°å
+    // éšè—æŒ‡å®šé¢æ¿
     private void HidePanel(string partName)
     {
         if (panelDict.ContainsKey(partName))
@@ -80,7 +127,7 @@ public class PartInfoManager : MonoBehaviour
         }
     }
 
-    // Òş²ØËùÓĞÃæ°å
+    // éšè—æ‰€æœ‰é¢æ¿
     private void HideAllPanels()
     {
         foreach (var pair in panelDict)
