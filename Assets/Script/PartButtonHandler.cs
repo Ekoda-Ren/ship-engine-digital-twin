@@ -18,6 +18,12 @@ public class PartButtonHandler : MonoBehaviour
 
     void OnClick()
     {
+        // 检查是否已有激活面板
+        if (partInfoManager != null && partInfoManager.HasActivePanel)
+        {
+            Debug.Log($"[PartButtonHandler] 面板已打开，忽略对 {partName} 的操作。");
+            return; // 直接返回，不执行后续操作
+        }
         if (faultHighlighter != null)
         {
             // 测试：点击按钮触发黄色高亮

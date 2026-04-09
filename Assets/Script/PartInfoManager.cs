@@ -13,12 +13,45 @@ public class PartInfoManager : MonoBehaviour
     // 三种状态显示图案
     public Sprite normalSprite;   
     public Sprite warningSprite;  
-    public Sprite criticalSprite; 
+    public Sprite criticalSprite;
+
+    //当前激活的面板实例
+    private GameObject _currentActivePanel = null;
+
+    // 公共属性，用于外部判断是否有激活面板
+    public bool HasActivePanel
+    {
+        get
+        {
+            // 如果 _currentActivePanel 不为 null 且处于激活状态，则返回 true
+            return _currentActivePanel != null && _currentActivePanel.activeSelf;
+        }
+    }
 
     void Start()
     {
         // 初始化字典
         InitializePanels();
+    }
+
+
+    void Update()
+    {
+        // E键切换
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            // 如果当前有激活的面板，则隐藏它，并记录下来
+            if (_currentActivePanel != null && _currentActivePanel.activeSelf)
+            {
+                _currentActivePanel.SetActive(false);
+            }
+            // 如果没有激活的面板，但有被隐藏的面板，则重新显示它
+            else if (_currentActivePanel != null)
+            {
+                _currentActivePanel.SetActive(true);
+            }
+            // 如果 _currentActivePanel 为 null，说明没有面板被打开过，按 E 键无效果
+        }
     }
 
     // 初始化所有面板
@@ -115,6 +148,8 @@ public class PartInfoManager : MonoBehaviour
                         break;
                 }
             }
+            // 记录当前激活的面板
+            _currentActivePanel = panel;
         }
     }
 
@@ -124,6 +159,11 @@ public class PartInfoManager : MonoBehaviour
         if (panelDict.ContainsKey(partName))
         {
             panelDict[partName].SetActive(false);
+            // 若隐藏的是当前激活面板，则清空引用
+            if (_currentActivePanel == panelDict[partName])
+            {
+                _currentActivePanel = null;
+            }
         }
     }
 
@@ -134,5 +174,6 @@ public class PartInfoManager : MonoBehaviour
         {
             pair.Value.SetActive(false);
         }
+        _currentActivePanel = null;
     }
 }
