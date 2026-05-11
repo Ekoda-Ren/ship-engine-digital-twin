@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestPublisher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+42d475fae3f67486acfb4f79e8d12df9e968d8f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e28a507a9c46a7dea5c13cbd7ccefd60e62ff232")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestPublisher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestPublisher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

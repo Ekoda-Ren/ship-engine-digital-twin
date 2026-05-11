@@ -1,5 +1,4 @@
-﻿// PartInfoManager.cs (最终完整版)
-// 此脚本负责管理所有部件的故障信息面板，并与高亮系统联动。
+﻿// 此脚本负责管理所有部件的故障信息面板，并与高亮系统联动。
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,7 +15,7 @@ public class PartInfoManager : MonoBehaviour
     public Sprite criticalSprite;
 
     // --- Panel Management ---
-    private Dictionary<string, GameObject> panelDict = new Dictionary<string, GameObject>();
+    public Dictionary<string, GameObject> panelDict = new Dictionary<string, GameObject>();
     private GameObject _currentActivePanel = null;
 
     public bool HasActivePanel => _currentActivePanel != null && _currentActivePanel.activeSelf;
@@ -214,6 +213,35 @@ public class PartInfoManager : MonoBehaviour
                     signalImage.sprite = criticalSprite;
                     break;
             }
+        }
+    }
+
+
+    /// <summary>
+    /// 根据传入的故障信息，更新指定部件的信息面板内容。
+    /// </summary>
+    /// <param name="newInfo">包含最新故障信息的数据对象</param>
+    public void UpdatePanelContent(PartInfoManager.FaultInfo newInfo)
+    {
+        if (string.IsNullOrEmpty(newInfo.partName))
+        {
+            Debug.LogWarning("[PartInfoManager] 尝试更新面板，但部件名称为空。");
+            return;
+        }
+
+        if (panelDict.TryGetValue(newInfo.partName, out GameObject panel))
+        {
+            // --- 集中在此处更新所有文本 ---
+            panel.transform.Find("PartName").GetComponent<Text>().text = newInfo.partName;
+            panel.transform.Find("PhenomenonText").GetComponent<Text>().text = newInfo.phenomenon;
+            panel.transform.Find("ImpactText").GetComponent<Text>().text = newInfo.impact;
+            panel.transform.Find("CauseText").GetComponent<Text>().text = newInfo.cause;
+
+            Debug.Log($"[PartInfoManager] 成功更新面板内容: {newInfo.partName}");
+        }
+        else
+        {
+            Debug.LogError($"[PartInfoManager] 找不到名为 '{newInfo.partName}' 的信息面板。");
         }
     }
 

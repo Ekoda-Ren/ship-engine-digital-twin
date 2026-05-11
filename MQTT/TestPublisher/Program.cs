@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using MQTTnet;
 using MQTTnet.Client;
 using MQTTnet.Client.Options;
-using Newtonsoft.Json; // 别忘了安装 Newtonsoft.Json 包
+using Newtonsoft.Json; 
 
-// 引用您在Unity中定义的数据模型
+// 引用在Unity中定义的数据模型
 public class DiagnosticData
 {
     public string part { get; set; }
@@ -22,7 +22,7 @@ namespace TestPublisher
     {
         private const string BROKER_ADDRESS = "localhost";
         private const int BROKER_PORT = 1883;
-        private const string TOPIC = "factory/machine1/diagnostics"; // 必须与Unity中一致
+        private const string TOPIC = "factory/machine1/diagnostics"; // 与Unity中一致
 
         static async Task Main(string[] args)
         {
@@ -40,7 +40,7 @@ namespace TestPublisher
             Console.WriteLine("✅ 已连接到Broker");
 
             Random random = new Random();
-            string[] parts = { "Flywheel", "Gearbox", "Piston", "Crankshaft" };
+            string[] parts = { "凸轮轴", "活塞销", "喷油器", "活塞", "喷油泵", "外壳", "增压器", "调速器", "监控单元", "轴瓦", "气阀", "连杆", "水泵", "齿轮油泵" };
             string[] faults = { "Normal", "Warning", "Critical" };
 
             try
